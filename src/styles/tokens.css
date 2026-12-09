@@ -1,0 +1,145 @@
+/* Design tokens for Grupo Tensor IA — Editorial Papel & Noche system */
+
+:root,
+html[data-theme='papel'] {
+  color-scheme: light;
+
+  --bg: #e3e0d4;
+  --bg-seen: #dbd8ce;
+  --surface: #f8f6ef;
+  --surface-2: #edeae0;
+  --ink: #171a1c;
+  --ink-muted: #565a5b;
+  --line: rgba(23, 26, 28, 0.18);
+  --line-strong: rgba(23, 26, 28, 0.42);
+  --brand: #9c2a1c;
+  --brand-strong: #9c2a1c;
+  --brand-ink: #f2eee3;
+  --illus: #171a1c;
+  --canvas-dark: #0b1016;
+  --hueso: #f2eee3;
+
+  --halo-fino: 0 0 1px rgba(11, 16, 22, 0.9), 0 0 5px rgba(11, 16, 22, 0.9), 0 0 12px rgba(11, 16, 22, 0.85);
+  --halo-texto: 0 0 2px rgba(11, 16, 22, 0.6), 0 0 12px rgba(11, 16, 22, 0.9), 0 0 26px rgba(11, 16, 22, 0.7);
+}
+
+html[data-theme='noche'] {
+  color-scheme: dark;
+
+  --bg: #0b1016;
+  --bg-seen: #10161f;
+  --surface: #131922;
+  --surface-2: #1a222e;
+  --ink: #f2eee3;
+  --ink-muted: #a3a8ae;
+  --line: rgba(242, 238, 227, 0.16);
+  --line-strong: rgba(242, 238, 227, 0.36);
+  --brand: #e0724a;
+  --brand-strong: #e8845e;
+  --brand-ink: #0b1016;
+  --illus: #f2eee3;
+  --canvas-dark: #0b1016;
+  --hueso: #f2eee3;
+}
+
+:root {
+  --ff-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --ff-sans: 'Host Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ff-gothic: 'Jacquard 24', 'Newsreader', Georgia, serif;
+  --ff-pixel: 'Pixelify Sans', monospace;
+  --ff-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --lh-gig: 0.88;
+  --lh-titulo: 0.98;
+  --lh-rotulo: 1.15;
+  --lh-texto: 1.48;
+  --lh-pie: 1.45;
+
+  --tr-rotulo: 0.16em;
+  --tr-mayus: 0.08em;
+  --tr-fino: -0.015em;
+  --tr-texto: -0.01em;
+  --tr-titulo: -0.03em;
+
+  --titular: 400 clamp(2.35rem, 4.5vw, 4.15rem) / var(--lh-titulo) var(--ff-serif);
+  --subtitulo: 500 clamp(1.9rem, 4.2vw, 3.35rem) / 1.02 var(--ff-serif);
+  --lectura: 400 clamp(1.22rem, 1.85vw, 1.65rem) / 1.32 var(--ff-serif);
+
+  --e1: 8px;
+  --e2: 16px;
+  --e3: 24px;
+  --e4: 32px;
+  --e5: 64px;
+  --e6: 96px;
+  --e7: 144px;
+
+  --margen: clamp(20px, 2.5vw, 36px);
+  --riel: clamp(220px, 21vw, 310px);
+
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .09 0 0 0 0 .1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='611' height='373'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .06' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .09 0 0 0 0 .1 0 0 0 .05 -.012'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.sin-movimiento {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-serif);
+  font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-strong);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar themed from palette */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-seen);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 2px solid var(--bg-seen);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}

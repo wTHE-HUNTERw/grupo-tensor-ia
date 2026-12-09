@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-MX" data-theme="papel">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e3e0d4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)" />
+    <title>Grupo Tensor IA | Laboratorio y Consultoría de IA</title>
+    <meta
+      name="description"
+      content="Grupo Tensor IA: investigación aplicada en inteligencia artificial desde nuestro Laboratorio y arquitectura de sistemas en producción desde Consultoría."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171a1c'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23f2eee3' stroke-width='3'/%3E%3Cpolygon points='32,20 44,32 32,44 20,32' fill='%239c2a1c'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@500;700&family=Jacquard+24&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Pixelify+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('gt-calma') === '1' || new URLSearchParams(location.search).get('calma') === '1') document.documentElement.classList.add('sin-movimiento');
+        var p = new URLSearchParams(location.search).get('tema');
+        var t = p || localStorage.getItem('gt-theme');
+        if (t === 'noche' || t === 'papel') {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
