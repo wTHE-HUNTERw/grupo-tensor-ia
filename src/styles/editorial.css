@@ -775,6 +775,10 @@ html[data-theme='noche'] .gt-orn {
   align-items: center;
 }
 
+.frame-split > * {
+  min-width: 0;
+}
+
 .frame-aside {
   display: flex;
   flex-direction: column;
@@ -1213,5 +1217,56 @@ html[data-theme='noche'] .gt-orn {
 
   .criterio-desc {
     grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .gt-tabla,
+  .gt-tabla tbody,
+  .gt-tabla tr,
+  .gt-tabla th,
+  .gt-tabla td {
+    display: block;
+    width: 100%;
+  }
+
+  .gt-tabla caption {
+    display: block;
+  }
+
+  .gt-tabla thead {
+    display: none;
+  }
+
+  .gt-tabla tbody tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .gt-tabla tbody th {
+    padding: 0 0 8px;
+    font-size: 1.05rem;
+  }
+
+  .gt-tabla tbody td {
+    padding: 6px 0 0;
+    text-align: left !important;
+  }
+
+  .gt-tabla tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-strong);
+    margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .frame-pad {
+    padding: 20px 16px;
   }
 }

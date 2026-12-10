@@ -134,8 +134,8 @@ export function OverviewFrame() {
                   {BRANCH_COMPARISON.map((row) => (
                     <tr key={row.aspect}>
                       <th scope="row">{row.aspect}</th>
-                      <td>{row.lab}</td>
-                      <td>{row.consultoria}</td>
+                      <td data-label="Laboratorio (I+D)">{row.lab}</td>
+                      <td data-label="Consultoría">{row.consultoria}</td>
                     </tr>
                   ))}
                 </tbody>

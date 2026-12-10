@@ -232,8 +232,10 @@ export function ConsultoriaSection() {
                   {DELIVERY_MODES.map((row) => (
                     <tr key={row.mode}>
                       <th scope="row">{row.mode}</th>
-                      <td>{row.deliverable}</td>
-                      <td className="col-num">{row.duration}</td>
+                      <td data-label="Entregable principal">{row.deliverable}</td>
+                      <td data-label="Duración" className="col-num">
+                        {row.duration}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
