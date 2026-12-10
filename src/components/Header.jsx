@@ -37,6 +37,7 @@ export function Header({ onPaper, theme, onToggleTheme }) {
 
         <nav className="cab-lado cab-der" aria-label="Navegación secundaria">
           <a href="#metodologia">Metodología</a>
+          <a href="#equipo">Equipo</a>
           <a href="#contacto">Contacto</a>
           <button
             type="button"
@@ -100,11 +101,16 @@ export function Header({ onPaper, theme, onToggleTheme }) {
         </ol>
         <ol>
           <li style={{ '--mi': 4 }}>
+            <a href="#equipo" tabIndex={menuOpen ? 0 : -1} onClick={handleLinkClick}>
+              Equipo
+            </a>
+          </li>
+          <li style={{ '--mi': 5 }}>
             <a href="#contacto" tabIndex={menuOpen ? 0 : -1} onClick={handleLinkClick}>
               Contacto
             </a>
           </li>
-          <li style={{ '--mi': 5 }}>
+          <li style={{ '--mi': 6 }}>
             <button
               type="button"
               tabIndex={menuOpen ? 0 : -1}

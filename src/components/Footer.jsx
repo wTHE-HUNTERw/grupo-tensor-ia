@@ -11,6 +11,7 @@ export function Footer({ theme, onToggleTheme, reducedMotion, onToggleMotion }) 
           <a href="#laboratorio">Laboratorio</a>
           <a href="#consultoria">Consultoría</a>
           <a href="#metodologia">Metodología</a>
+          <a href="#equipo">Equipo</a>
           <a href="#contacto">Contacto</a>
           <button type="button" onClick={(e) => onToggleTheme(e)}>
             {theme === 'papel' ? 'Cambiar a Noche' : 'Cambiar a Papel'}
@@ -26,8 +27,8 @@ export function Footer({ theme, onToggleTheme, reducedMotion, onToggleMotion }) 
         <p className="pie-nota">
           Obras de dominio público, vía Wikimedia Commons: Rafael, <em>La escuela de Atenas</em>; Durero,{' '}
           <em>Melencolia I</em>; Joseph Wright of Derby, <em>Un experimento con un pájaro en una bomba de aire</em> y{' '}
-          <em>Un filósofo da una lección sobre el planetario</em>; Vermeer, <em>El geógrafo</em>; Miguel Ángel,{' '}
-          <em>La creación de Adán</em>.
+          <em>Un filósofo da una lección sobre el planetario</em>; Vermeer, <em>El geógrafo</em>; Rembrandt van Rijn,{' '}
+          <em>Los síndicos de los pañeros</em>; Miguel Ángel, <em>La creación de Adán</em>.
         </p>
       </div>
     </footer>

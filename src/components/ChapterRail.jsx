@@ -3,7 +3,8 @@ export const CHAPTERS = [
   { id: 'laboratorio', label: 'Laboratorio', folio: 'β' },
   { id: 'consultoria', label: 'Consultoría', folio: 'γ' },
   { id: 'metodologia', label: 'Metodología', folio: 'δ' },
-  { id: 'contacto', label: 'Contacto', folio: 'ε' },
+  { id: 'equipo', label: 'Equipo', folio: 'ε' },
+  { id: 'contacto', label: 'Contacto', folio: 'ζ' },
 ];
 
 export function ChapterRail({ activeId, sectionProgress = {} }) {

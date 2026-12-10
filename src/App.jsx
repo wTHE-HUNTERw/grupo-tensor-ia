@@ -8,10 +8,11 @@ import { OverviewFrame } from './components/OverviewFrame';
 import { LaboratorioSection } from './components/LaboratorioSection';
 import { ConsultoriaSection } from './components/ConsultoriaSection';
 import { MetodologiaSection } from './components/MetodologiaSection';
+import { EquipoSection } from './components/EquipoSection';
 import { ContactoSection } from './components/ContactoSection';
 import { Footer } from './components/Footer';
 
-const SECTION_IDS = ['inicio', 'laboratorio', 'consultoria', 'metodologia', 'contacto'];
+const SECTION_IDS = ['inicio', 'laboratorio', 'consultoria', 'metodologia', 'equipo', 'contacto'];
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -315,6 +316,7 @@ export default function App() {
               <LaboratorioSection />
               <ConsultoriaSection />
               <MetodologiaSection />
+              <EquipoSection />
               <ContactoSection />
             </div>
           </div>
