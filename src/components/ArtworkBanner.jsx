@@ -1,13 +1,24 @@
-export function ArtworkBanner() {
+export function ArtworkBanner({
+  src = `${import.meta.env.BASE_URL}arte/atenas.jpg`,
+  width = 1920,
+  height = 876,
+  objectPosition = '50% 74%',
+  autor = 'Rafael',
+  obra = 'La escuela de Atenas',
+  detalle = ' (detalle)',
+  anio = '1509–1511',
+  mensaje = 'Platón señala hacia arriba, a las ideas; Aristóteles extiende la mano hacia el mundo. Caminan juntos, como nuestras dos ramas.',
+}) {
   return (
     <>
       <div className="banda">
         <div className="banda-capa">
           <img
-            src={`${import.meta.env.BASE_URL}arte/atenas.jpg`}
+            src={src}
             alt=""
-            width="1920"
-            height="876"
+            width={width}
+            height={height}
+            style={{ objectPosition }}
             decoding="async"
             fetchPriority="high"
           />
@@ -29,11 +40,8 @@ export function ArtworkBanner() {
       </div>
 
       <p className="cedula">
-        Rafael, <em>La escuela de Atenas</em> (detalle), 1509–1511.{' '}
-        <span className="cedula-mensaje">
-          Platón señala hacia arriba, a las ideas; Aristóteles extiende la mano hacia el mundo. Caminan juntos, como
-          nuestras dos ramas.
-        </span>
+        {autor}, <em>{obra}</em>
+        {detalle}, {anio}. <span className="cedula-mensaje">{mensaje}</span>
       </p>
     </>
   );

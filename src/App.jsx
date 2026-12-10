@@ -8,13 +8,18 @@ import { OverviewFrame } from './components/OverviewFrame';
 import { LaboratorioSection } from './components/LaboratorioSection';
 import { ConsultoriaSection } from './components/ConsultoriaSection';
 import { MetodologiaSection } from './components/MetodologiaSection';
-import { EquipoSection } from './components/EquipoSection';
+import { EquipoPage } from './components/EquipoSection';
 import { ContactoSection } from './components/ContactoSection';
 import { Footer } from './components/Footer';
 
-const SECTION_IDS = ['inicio', 'laboratorio', 'consultoria', 'metodologia', 'equipo', 'contacto'];
+const SECTION_IDS = ['inicio', 'laboratorio', 'consultoria', 'metodologia', 'contacto'];
+
+function resolvePageFromHash() {
+  return window.location.hash.startsWith('#/equipo') ? 'equipo' : 'home';
+}
 
 export default function App() {
+  const [page, setPage] = useState(resolvePageFromHash);
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('gt-theme');
@@ -36,6 +41,21 @@ export default function App() {
   const [activeId, setActiveId] = useState('inicio');
 
   useEffect(() => {
+    const onHashChange = () => {
+      setPage(resolvePageFromHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    document.title =
+      page === 'equipo'
+        ? 'Equipo | Grupo Tensor IA'
+        : 'Grupo Tensor IA | Laboratorio y Consultoría de IA';
+  }, [page]);
+
+  useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem('gt-theme', theme);
@@ -53,9 +73,11 @@ export default function App() {
     }
   }, [reducedMotion]);
 
-  // Revela marcos, láminas y encabezados cuando entran en pantalla y respeta anclas iniciales (#laboratorio, #consultoria, etc.)
+  // Revela marcos, láminas y encabezados cuando entran en pantalla y maneja scroll al cambiar de página o ancla
   useEffect(() => {
-    if (window.location.hash) {
+    if (page === 'equipo') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (window.location.hash && !window.location.hash.startsWith('#/')) {
       try {
         const target = document.querySelector(window.location.hash);
         if (target) target.scrollIntoView({ behavior: 'instant' });
@@ -78,7 +100,7 @@ export default function App() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [page]);
 
   // Pausa cualquier bucle no esencial ([data-loop] y cabecera) cuando sale de vista o la pestaña se oculta
   useEffect(() => {
@@ -105,7 +127,7 @@ export default function App() {
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, []);
+  }, [page]);
 
   // Controlador unificado de scroll: detección de papel, progreso del riel e interpolación suave de paralaje
   useEffect(() => {
@@ -131,17 +153,19 @@ export default function App() {
         });
       }
 
-      // 2. Progreso continuo de lectura por capítulo en el riel lateral (sin re-render de React)
-      SECTION_IDS.forEach((id) => {
-        const sec = document.getElementById(id);
-        const link = document.querySelector(`[data-rail-id="${id}"]`);
-        if (!sec || !link) return;
-        const r = sec.getBoundingClientRect();
-        const anchor = vh * 0.34;
-        const raw = (anchor - r.top) / Math.max(1, r.height);
-        const clamped = Math.min(1, Math.max(0, raw));
-        link.style.setProperty('--cap-prog', clamped.toFixed(3));
-      });
+      // 2. Progreso continuo de lectura por capítulo en el riel lateral (en página principal)
+      if (page === 'home') {
+        SECTION_IDS.forEach((id) => {
+          const sec = document.getElementById(id);
+          const link = document.querySelector(`[data-rail-id="${id}"]`);
+          if (!sec || !link) return;
+          const r = sec.getBoundingClientRect();
+          const anchor = vh * 0.34;
+          const raw = (anchor - r.top) / Math.max(1, r.height);
+          const clamped = Math.min(1, Math.max(0, raw));
+          link.style.setProperty('--cap-prog', clamped.toFixed(3));
+        });
+      }
 
       if (motionOff) return;
 
@@ -191,9 +215,9 @@ export default function App() {
       window.removeEventListener('resize', schedule);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, page]);
 
-  // Profundidad sutil de puntero en La escuela de Atenas (sólo escritorio y mientras la cabecera es visible)
+  // Profundidad sutil de puntero en la pintura de cabecera
   useEffect(() => {
     const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mqFine = window.matchMedia('(pointer: fine)');
@@ -231,10 +255,11 @@ export default function App() {
       window.removeEventListener('pointermove', onMove);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, page]);
 
   // Seguimiento de capítulo activo
   useEffect(() => {
+    if (page !== 'home') return undefined;
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
     if (!elements.length) return undefined;
 
@@ -252,7 +277,7 @@ export default function App() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [page]);
 
   // Cortina editorial de galería al alternar entre Papel y Noche (View Transitions API)
   const toggleTheme = (event) => {
@@ -302,25 +327,30 @@ export default function App() {
   return (
     <div className="lienzo">
       <EngravingDefs />
-      <Header onPaper={onPaper} theme={theme} onToggleTheme={toggleTheme} />
+      <Header onPaper={onPaper} theme={theme} onToggleTheme={toggleTheme} page={page} />
 
       <main id="contenido">
-        <ArtworkBanner />
+        {page === 'equipo' ? (
+          <EquipoPage />
+        ) : (
+          <>
+            <ArtworkBanner />
 
-        <div className="papel papel-pagina">
-          <div className="papel-cuerpo">
-            <ChapterRail activeId={activeId} />
+            <div className="papel papel-pagina">
+              <div className="papel-cuerpo">
+                <ChapterRail activeId={activeId} />
 
-            <div className="hojas">
-              <OverviewFrame />
-              <LaboratorioSection />
-              <ConsultoriaSection />
-              <MetodologiaSection />
-              <EquipoSection />
-              <ContactoSection />
+                <div className="hojas">
+                  <OverviewFrame />
+                  <LaboratorioSection />
+                  <ConsultoriaSection />
+                  <MetodologiaSection />
+                  <ContactoSection />
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </>
+        )}
       </main>
 
       <Footer
@@ -328,6 +358,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         reducedMotion={reducedMotion}
         onToggleMotion={() => setReducedMotion((prev) => !prev)}
+        page={page}
       />
     </div>
   );

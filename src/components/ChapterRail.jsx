@@ -3,8 +3,7 @@ export const CHAPTERS = [
   { id: 'laboratorio', label: 'Laboratorio', folio: 'β' },
   { id: 'consultoria', label: 'Consultoría', folio: 'γ' },
   { id: 'metodologia', label: 'Metodología', folio: 'δ' },
-  { id: 'equipo', label: 'Equipo', folio: 'ε' },
-  { id: 'contacto', label: 'Contacto', folio: 'ζ' },
+  { id: 'contacto', label: 'Contacto', folio: 'ε' },
 ];
 
 export function ChapterRail({ activeId, sectionProgress = {} }) {
@@ -45,6 +44,11 @@ export function ChapterRail({ activeId, sectionProgress = {} }) {
         <div>Grupo Tensor IA</div>
         <div>Laboratorio · Consultoría</div>
         <div>Ciudad de México y remoto</div>
+        <div style={{ marginTop: 10 }}>
+          <a className="riel-link-extra" href="#/equipo">
+            Equipo →
+          </a>
+        </div>
       </div>
     </nav>
   );

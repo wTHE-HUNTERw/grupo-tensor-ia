@@ -1233,6 +1233,24 @@ html[data-theme='noche'] .gt-orn {
   color: var(--ink-muted);
 }
 
+.riel-link-extra {
+  color: var(--brand-strong);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.riel-link-extra:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.equipo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 32px;
+}
+
 /* ---------------- Responsive Breakpoints ---------------- */
 @media (max-width: 1024px) {
   .papel-cuerpo {

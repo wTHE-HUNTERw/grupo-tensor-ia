@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function Header({ onPaper, theme, onToggleTheme }) {
+export function Header({ onPaper, theme, onToggleTheme, page = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -37,7 +37,9 @@ export function Header({ onPaper, theme, onToggleTheme }) {
 
         <nav className="cab-lado cab-der" aria-label="Navegación secundaria">
           <a href="#metodologia">Metodología</a>
-          <a href="#equipo">Equipo</a>
+          <a href="#/equipo" aria-current={page === 'equipo' ? 'page' : undefined}>
+            Equipo
+          </a>
           <a href="#contacto">Contacto</a>
           <button
             type="button"
@@ -101,7 +103,12 @@ export function Header({ onPaper, theme, onToggleTheme }) {
         </ol>
         <ol>
           <li style={{ '--mi': 4 }}>
-            <a href="#equipo" tabIndex={menuOpen ? 0 : -1} onClick={handleLinkClick}>
+            <a
+              href="#/equipo"
+              aria-current={page === 'equipo' ? 'page' : undefined}
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={handleLinkClick}
+            >
               Equipo
             </a>
           </li>

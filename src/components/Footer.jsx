@@ -1,4 +1,4 @@
-export function Footer({ theme, onToggleTheme, reducedMotion, onToggleMotion }) {
+export function Footer({ theme, onToggleTheme, reducedMotion, onToggleMotion, page = 'home' }) {
   return (
     <footer className="pie-pag">
       <div className="pie-pag-in">
@@ -11,7 +11,9 @@ export function Footer({ theme, onToggleTheme, reducedMotion, onToggleMotion }) 
           <a href="#laboratorio">Laboratorio</a>
           <a href="#consultoria">Consultoría</a>
           <a href="#metodologia">Metodología</a>
-          <a href="#equipo">Equipo</a>
+          <a href="#/equipo" aria-current={page === 'equipo' ? 'page' : undefined}>
+            Equipo
+          </a>
           <a href="#contacto">Contacto</a>
           <button type="button" onClick={(e) => onToggleTheme(e)}>
             {theme === 'papel' ? 'Cambiar a Noche' : 'Cambiar a Papel'}
