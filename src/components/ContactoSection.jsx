@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Chispa } from './Lamina';
 
+const WEB3FORMS_ACCESS_KEY = '3223ff74-83ad-4413-b86f-38d7e3dc06c1';
+
 const BRANCH_OPTIONS = [
   {
     id: 'consultoria',
@@ -31,13 +33,17 @@ export function ContactoSection() {
   const [correo, setCorreo] = useState('');
   const [organizacion, setOrganizacion] = useState('');
   const [mensaje, setMensaje] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
+  const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(null);
 
   const activeBranch = BRANCH_OPTIONS.find((b) => b.id === branch) ?? BRANCH_OPTIONS[0];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (botcheck) return;
+
     if (!nombre.trim() || !correo.trim() || !mensaje.trim()) {
       setError('Por favor completa tu nombre, correo electrónico y una breve descripción.');
       return;
@@ -48,11 +54,46 @@ export function ContactoSection() {
     }
 
     setError('');
-    setSubmitted({
-      branch: activeBranch.title,
-      nombre: nombre.trim(),
-      correo: correo.trim(),
-    });
+    setSending(true);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Nueva solicitud (${activeBranch.title}) — ${nombre.trim()}`,
+          from_name: 'Grupo Tensor IA · Sitio Web',
+          replyto: correo.trim(),
+          rama: activeBranch.title,
+          nombre: nombre.trim(),
+          correo: correo.trim(),
+          organizacion: organizacion.trim() || 'No especificada',
+          mensaje: mensaje.trim(),
+          botcheck: false,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setError('No pudimos enviar tu solicitud en este momento. Intenta nuevamente en unos segundos.');
+        return;
+      }
+
+      setSubmitted({
+        branch: activeBranch.title,
+        nombre: nombre.trim(),
+        correo: correo.trim(),
+      });
+      setMensaje('');
+    } catch {
+      setError('No pudimos conectar con el servicio de envío. Verifica tu conexión e intenta de nuevo.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -114,16 +155,13 @@ export function ContactoSection() {
             <div>
               {submitted ? (
                 <div className="gt-confirmacion" role="status" aria-live="polite">
-                  <span className="gt-tag is-accent">Mensaje registrado</span>
+                  <span className="gt-tag is-accent">Solicitud enviada</span>
                   <h4 style={{ margin: '14px 0 6px', fontSize: '1.4rem', fontWeight: 500, color: 'var(--ink)' }}>
                     Gracias, {submitted.nombre}
                   </h4>
                   <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-                    Tu solicitud para <strong>{submitted.branch}</strong> ha quedado preparada. También puedes escribirnos directamente a{' '}
-                    <a href="mailto:contacto@grupotensor.ia" style={{ color: 'var(--brand-strong)' }}>
-                      contacto@grupotensor.ia
-                    </a>{' '}
-                    con seguimiento al correo {submitted.correo}.
+                    Recibimos tu solicitud para <strong>{submitted.branch}</strong>. Nuestro equipo te responderá al correo{' '}
+                    <strong>{submitted.correo}</strong> con una propuesta de primer paso.
                   </p>
                   <button
                     type="button"
@@ -131,7 +169,6 @@ export function ContactoSection() {
                     style={{ marginTop: 18 }}
                     onClick={() => {
                       setSubmitted(null);
-                      setMensaje('');
                     }}
                   >
                     <span className="boton-txt">Enviar otra consulta</span>
@@ -139,6 +176,16 @@ export function ContactoSection() {
                 </div>
               ) : (
                 <form className="gt-form" onSubmit={handleSubmit} noValidate>
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ display: 'none' }}
+                  />
                   <div className="gt-mesa-destino">
                     <span className="gt-mesa-punto" aria-hidden="true" />
                     <span>{activeBranch.badge}</span>
@@ -198,8 +245,8 @@ export function ContactoSection() {
                   )}
 
                   <div>
-                    <button type="submit" className="boton">
-                      <span className="boton-txt">Enviar consulta</span>
+                    <button type="submit" className="boton" disabled={sending}>
+                      <span className="boton-txt">{sending ? 'Enviando solicitud…' : 'Enviar consulta'}</span>
                     </button>
                   </div>
                 </form>

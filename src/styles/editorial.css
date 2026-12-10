@@ -206,6 +206,19 @@
   transform: translateX(0);
 }
 
+.boton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.boton:disabled::before {
+  transform: none;
+}
+
+.boton:disabled .boton-txt {
+  transform: none;
+}
+
 .boton-secundario {
   background-color: var(--surface) !important;
   color: var(--ink) !important;
